@@ -10,7 +10,7 @@ Infrastructure for `dot.2238.club`, which serves `bootstrap.sh` for the one-line
   - allowlisted mise config files → the same path in the repository
   - anything else → 404
 - ACM certificate (us-east-1)
-- Gandi LiveDNS records for the CNAME and certificate validation
+- DNS records for the CNAME and certificate validation, on both Gandi LiveDNS and Cloudflare until the `2238.club` nameservers are switched to Cloudflare
 
 When `bootstrap.sh` starts fetching another file through this site, add its path to `allowed` in the CloudFront Function in `main.tf`.
 
@@ -19,6 +19,7 @@ When `bootstrap.sh` starts fetching another file through this site, add its path
 - Run `mise install` in this directory to install the tools.
 - The `init`, `plan` and `apply` mise tasks run terraform through `fnox exec`, which exports the following secrets defined in `fnox.toml`. 1Password must be signed in when they run.
   - `GANDI_PERSONAL_ACCESS_TOKEN`
+  - `CLOUDFLARE_API_TOKEN` (limited to the `2238.club` zone with Zone Read and DNS Write)
   - `TF_TOKEN_app_terraform_io` (HCP Terraform, where the state is stored)
 - mise sets `AWS_PROFILE=terraform`. Define the profile in `~/.aws/config`:
 

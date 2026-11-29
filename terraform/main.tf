@@ -12,6 +12,14 @@ locals {
   origin_id = "github-raw"
 }
 
+# The zone is created outside this configuration. Its records are also on Gandi LiveDNS until the nameservers
+# are switched to Cloudflare.
+data "cloudflare_zone" "main" {
+  filter = {
+    name = local.zone_name
+  }
+}
+
 # -----------------------------------------------------------------------------
 # ACM Certificate
 # -----------------------------------------------------------------------------
@@ -42,13 +50,31 @@ resource "gandi_livedns_record" "validation" {
   values = [each.value.value]
 }
 
+resource "cloudflare_dns_record" "validation" {
+  for_each = {
+    for dvo in aws_acm_certificate.dot.domain_validation_options : dvo.domain_name => {
+      name  = trimsuffix(dvo.resource_record_name, ".")
+      type  = dvo.resource_record_type
+      value = trimsuffix(dvo.resource_record_value, ".")
+    }
+  }
+
+  zone_id = data.cloudflare_zone.main.id
+  name    = each.value.name
+  type    = each.value.type
+  content = each.value.value
+  ttl     = 300
+  proxied = false
+}
+
 resource "aws_acm_certificate_validation" "dot" {
   provider        = aws.us_east_1
   certificate_arn = aws_acm_certificate.dot.arn
 
-  validation_record_fqdns = [
-    for record in gandi_livedns_record.validation : "${record.name}.${local.zone_name}"
-  ]
+  validation_record_fqdns = concat(
+    [for record in gandi_livedns_record.validation : "${record.name}.${local.zone_name}"],
+    [for record in cloudflare_dns_record.validation : record.name],
+  )
 }
 
 # -----------------------------------------------------------------------------
@@ -152,4 +178,14 @@ resource "gandi_livedns_record" "dot" {
   type   = "CNAME"
   ttl    = 3600
   values = ["${aws_cloudfront_distribution.dot.domain_name}."]
+}
+
+resource "cloudflare_dns_record" "dot" {
+  zone_id = data.cloudflare_zone.main.id
+  name    = local.domain
+  type    = "CNAME"
+  content = aws_cloudfront_distribution.dot.domain_name
+  ttl     = 3600
+  # Proxying through Cloudflare would put a second CDN in front of CloudFront.
+  proxied = false
 }
