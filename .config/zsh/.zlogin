@@ -1,13 +1,7 @@
 #!/bin/zsh
 
-[[ "$SHLVL" -le 1 ]] && {
-  if (( $+commands[fasti] )); then
-    echo
-    fasti
-    echo
-  elif (( $+commands[cal] )); then
-    echo
-    cal
-    echo
-  fi
+[[ -o interactive && $SHLVL -le 1 && ( -v aliases[cal] || -v commands[cal] ) ]] && {
+  echo
+  cal
+  echo
 }
