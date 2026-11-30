@@ -13,7 +13,7 @@ if [[ -v commands[${exe}] ]]; then
 elif [[ -v commands[${com}] ]]; then
   # try invoking .com version
   exec "${com}" "$@"
-elif [[ -v commands[${app_bundled}] ]]; then
+elif [[ -x $app_bundled ]]; then
   exec "${app_bundled}" "$@"
 else
   # emulate original zsh behavior
