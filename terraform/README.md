@@ -40,4 +40,4 @@ tflint
 
 ## CI
 
-CI runs `terraform fmt -check`, `terraform validate` and `tflint` only. It has no cloud credentials, so `plan` and `apply` are run locally.
+CI runs `terraform fmt -check`, `terraform validate` and `tflint` only.
