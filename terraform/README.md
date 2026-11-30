@@ -18,7 +18,6 @@ When `bootstrap.sh` starts fetching another file through this site, add its path
 
 - Run `mise install` in this directory to install the tools.
 - The `init`, `plan` and `apply` mise tasks run terraform through `fnox exec`, which exports the following secrets defined in `fnox.toml`. 1Password must be signed in when they run.
-  - `GANDI_PERSONAL_ACCESS_TOKEN`
   - `CLOUDFLARE_API_TOKEN` (limited to the `2238.club` zone with Zone Read and DNS Write)
   - `TF_TOKEN_app_terraform_io` (HCP Terraform, where the state is stored)
 - mise sets `AWS_PROFILE=terraform`. Define the profile in `~/.aws/config`:
@@ -41,4 +40,4 @@ tflint
 
 ## CI
 
-CI runs `terraform fmt -check`, `terraform validate` and `tflint` only. It has no cloud credentials because the Gandi token cannot be scoped to read-only, so `plan` and `apply` are run locally.
+CI runs `terraform fmt -check`, `terraform validate` and `tflint` only. It has no cloud credentials, so `plan` and `apply` are run locally.

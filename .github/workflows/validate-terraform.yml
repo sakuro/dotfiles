@@ -10,8 +10,7 @@ on:
 permissions:
   contents: read
 
-# No cloud credentials are provided on purpose: the Gandi token cannot be
-# scoped to read-only, so this workflow must not run `terraform plan`.
+# No cloud credentials are provided, so this workflow does not run `terraform plan`.
 jobs:
   validate:
     runs-on: ubuntu-latest

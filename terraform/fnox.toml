@@ -1,4 +1,3 @@
 [secrets]
 CLOUDFLARE_API_TOKEN = { value = "CLOUDFLARE_API_TOKEN_dotfiles-terraform/credential" }
-GANDI_PERSONAL_ACCESS_TOKEN = { value = "GANDI_PERSONAL_ACCESS_TOKEN/credential" }
 TF_TOKEN_app_terraform_io = { value = "HCP Terraform/credential" }
