@@ -10,7 +10,6 @@ on:
 permissions:
   contents: read
 
-# No cloud credentials are provided, so this workflow does not run `terraform plan`.
 jobs:
   validate:
     runs-on: ubuntu-latest
