@@ -113,7 +113,7 @@ function prompt_sakuro_aws() {
 
 function prompt_sakuro_kube() {
   local kube_symbol="\u2388"
-  if (( $+commands[kubectl] )); then
+  if [[ -v commands[kubectl] ]]; then
     local kube_context=$(kubectl config current-context 2> /dev/null)
     [[ -n "$kube_context" ]] && {
       print -n "%{%F{cyan}%}${kube_symbol}$kube_context%{%f%}"
@@ -124,7 +124,7 @@ function prompt_sakuro_kube() {
 }
 
 function prompt_sakuro_ruby() {
-  (( $+commands[mise] )) || return
+  [[ -v commands[mise] ]] || return
 
   local ruby_symbol="\ue23e"
   local ruby_version

@@ -7,13 +7,13 @@ exe="${missing}.exe"
 com="${missing}.com"
 app_bundled="/Applications/${missing}.app/Contents/MacOS/$missing"
 
-if (( $+commands[${exe}] )); then
+if [[ -v commands[${exe}] ]]; then
   # try invoking .exe version
   exec "${exe}" "$@"
-elif (( $+commands[${com}] )); then
+elif [[ -v commands[${com}] ]]; then
   # try invoking .com version
   exec "${com}" "$@"
-elif (( $+commands[${app_bundled}] )); then
+elif [[ -v commands[${app_bundled}] ]]; then
   exec "${app_bundled}" "$@"
 else
   # emulate original zsh behavior

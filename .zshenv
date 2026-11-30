@@ -45,7 +45,7 @@ fpath=(
 autoload -Uz ${(e)${^$(echo $ZDOTDIR/{functions,hooks}/*(@,.N))}:t}
 
 # mise
-(( $+commands[mise] )) && {
+[[ -v commands[mise] ]] && {
   export MISE_AUTO_ENV=true
   eval "$(mise activate zsh)"
 }

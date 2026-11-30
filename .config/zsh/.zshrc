@@ -21,7 +21,7 @@ bindkey '^x^p' interactive-chdir-projects
 bindkey '^x^t' interactive-choose-rake-task
 bindkey '^x^w' interactive-choose-chrome-tab
 
-(( $+commands[fzf] )) && {
+[[ -v commands[fzf] ]] && {
   eval "$(fzf --zsh)"
 
   export FZF_DEFAULT_OPTS="--layout=reverse --border"
@@ -103,13 +103,13 @@ zstyle ':completion:*' cache-path $XDG_CACHE_HOME/zsh/compcache
 zstyle ':completion:*' use-cache true
 zstyle ':completion:*' matcher-list 'r:|[:]=* m:{a-z}={A-Z} m:{A-Z}={a-z}'
 
-if (( $+commands[mise] )); then
+if [[ -v commands[mise] ]]; then
   eval "$(mise completion zsh)"
 fi
 
-if (( $+commands[nvim] )); then
+if [[ -v commands[nvim] ]]; then
   EDITOR=nvim
-elif (( $+commands[vim] )); then
+elif [[ -v commands[vim] ]]; then
   EDITOR=vim
 else
   EDITOR=vi
@@ -117,7 +117,7 @@ fi
 
 export EDITOR
 
-if (( $+commands[less] )); then
+if [[ -v commands[less] ]]; then
   PAGER=less
   export LESS="--ignore-case --line-numbers --long-prompt --no-init --quit-if-one-screen --RAW-CONTROL-CHARS --window=-4"
   export LESSHISTFILE=/dev/null
@@ -150,11 +150,11 @@ alias -g P="| pbpaste"
 alias -g GF="| emojify"
 alias -g GFL="| emojify | $PAGER"
 
-if (( $+commands[nvim] )); then
+if [[ -v commands[nvim] ]]; then
   alias vim=nvim
   alias vi=nvim
   alias view='nvim -R'
-elif (( $+commands[vim] )); then
+elif [[ -v commands[vim] ]]; then
   alias vi=vim
   alias view='vim -R'
 fi
@@ -171,19 +171,19 @@ esac
 
 # WSL-specific powershell.exe interpreted commands; takes precedence over
 # $HOME/bin/linux for names that exist in both (e.g. notify).
-(( $+commands[powershell.exe] )) && path=($HOME/bin/wsl $path)
+[[ -v commands[powershell.exe] ]] && path=($HOME/bin/wsl $path)
 
 () {
   local dircolors_path=$XDG_CONFIG_HOME/dircolors
-  if (( $+commands[dircolors] )) && [[ -f $dircolors_path ]]; then
+  if [[ -v commands[dircolors] && -f $dircolors_path ]]; then
     eval $(dircolors -b $dircolors_path)
     alias ls='ls --classify --color=auto'
   fi
 }
 
-if (( $+commands[fasti] )); then
+if [[ -v commands[fasti] ]]; then
   alias cal=fasti
-elif (( $+commands[gcal] )); then
+elif [[ -v commands[gcal] ]]; then
   alias cal='gcal --starting-day=1 --type=standard --cc-holidays=JP'
 fi
 
@@ -267,7 +267,7 @@ function set-working-directory()
 }
 add-zsh-hook chpwd set-working-directory
 
-(( $+commands[factorix] )) && {
+[[ -v commands[factorix] ]] && {
   eval "$(factorix completion zsh)"
 }
 
