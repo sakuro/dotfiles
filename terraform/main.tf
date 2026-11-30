@@ -12,8 +12,7 @@ locals {
   origin_id = "github-raw"
 }
 
-# The zone is created outside this configuration. Its records are also on Gandi LiveDNS until the nameservers
-# are switched to Cloudflare.
+# The zone is created outside this configuration.
 data "cloudflare_zone" "main" {
   filter = {
     name = local.zone_name
@@ -32,22 +31,6 @@ resource "aws_acm_certificate" "dot" {
   lifecycle {
     create_before_destroy = true
   }
-}
-
-resource "gandi_livedns_record" "validation" {
-  for_each = {
-    for dvo in aws_acm_certificate.dot.domain_validation_options : dvo.domain_name => {
-      name  = dvo.resource_record_name
-      type  = dvo.resource_record_type
-      value = dvo.resource_record_value
-    }
-  }
-
-  zone   = local.zone_name
-  name   = trimsuffix(each.value.name, ".${local.zone_name}.")
-  type   = each.value.type
-  ttl    = 300
-  values = [each.value.value]
 }
 
 resource "cloudflare_dns_record" "validation" {
@@ -71,10 +54,7 @@ resource "aws_acm_certificate_validation" "dot" {
   provider        = aws.us_east_1
   certificate_arn = aws_acm_certificate.dot.arn
 
-  validation_record_fqdns = concat(
-    [for record in gandi_livedns_record.validation : "${record.name}.${local.zone_name}"],
-    [for record in cloudflare_dns_record.validation : record.name],
-  )
+  validation_record_fqdns = [for record in cloudflare_dns_record.validation : record.name]
 }
 
 # -----------------------------------------------------------------------------
@@ -170,14 +150,6 @@ resource "aws_cloudfront_distribution" "dot" {
     ssl_support_method       = "sni-only"
     minimum_protocol_version = "TLSv1.2_2021"
   }
-}
-
-resource "gandi_livedns_record" "dot" {
-  zone   = local.zone_name
-  name   = local.subdomain
-  type   = "CNAME"
-  ttl    = 3600
-  values = ["${aws_cloudfront_distribution.dot.domain_name}."]
 }
 
 resource "cloudflare_dns_record" "dot" {

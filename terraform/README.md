@@ -10,7 +10,7 @@ Infrastructure for `dot.2238.club`, which serves `bootstrap.sh` for the one-line
   - allowlisted mise config files → the same path in the repository
   - anything else → 404
 - ACM certificate (us-east-1)
-- DNS records for the CNAME and certificate validation, on both Gandi LiveDNS and Cloudflare until the `2238.club` nameservers are switched to Cloudflare
+- DNS records for the CNAME and certificate validation on Cloudflare
 
 When `bootstrap.sh` starts fetching another file through this site, add its path to `allowed` in the CloudFront Function in `main.tf`.
 
