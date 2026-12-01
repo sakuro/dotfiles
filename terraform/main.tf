@@ -27,7 +27,7 @@ resource "aws_acm_certificate" "dot" {
   provider          = aws.us_east_1
   domain_name       = local.domain
   validation_method = "DNS"
-  key_algorithm     = "EC_prime256v1" # gitleaks:allow
+  key_algorithm     = "EC_prime256v1"
 
   lifecycle {
     create_before_destroy = true

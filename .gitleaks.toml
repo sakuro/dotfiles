@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Ignore ACM key algorithm names"
+regexTarget = "secret"
+regexes = [
+  '''^(EC_(prime256v1|secp384r1|secp521r1)|RSA_(1024|2048|3072|4096))$''',
+]
