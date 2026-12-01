@@ -37,9 +37,7 @@ hooks {
       ["terraform-init"] {
         depends = List("sync-dotfiles")
         check = #"""
-          if git diff --quiet ORIG_HEAD HEAD -- terraform/.terraform.lock.hcl terraform/providers.tf; then
-            exit 0
-          fi
+          git diff --quiet ORIG_HEAD HEAD -- terraform/.terraform.lock.hcl terraform/providers.tf && exit 0
           # -backend=false skips the HCP Terraform login, which would block the hook on 1Password via fnox.
           mise -C terraform exec -- terraform init -backend=false
           """#
