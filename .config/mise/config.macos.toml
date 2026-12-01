@@ -5,6 +5,9 @@ DOCKER_CONFIG = "{{ xdg_config_home }}/docker"
 [dotfiles]
 "~/.config/docker/config.json" = { source = "../docker/config.macos.json", mode = "copy", create_if_missing = true }
 
+[tools]
+"aqua:aws/session-manager-plugin" = "1.2.896.0"
+
 [bootstrap.packages]
 "brew:bash" = "latest"
 "brew:colima" = "latest"
