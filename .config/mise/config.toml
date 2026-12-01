@@ -12,7 +12,7 @@ login_shell = "/bin/zsh"
 "~/.zshenv" = { }
 
 [tools]
-bat = "0.26.1"
+bat = "0.27.0"
 claude = "2.1.332"
 codex = "0.167.0"
 difftastic = "0.72.0"
