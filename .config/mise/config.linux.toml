@@ -1,5 +1,6 @@
 [bootstrap.hooks.pre-packages]
 run = '''
+# Refresh apt and add the git-core PPA on Ubuntu before packages install.
 # apt index may be stale or empty, so refresh before installing any package
 sudo apt-get update -q
 . /etc/os-release
@@ -34,6 +35,7 @@ esac
 
 [bootstrap.hooks.post-packages]
 run = '''
+# Install the AWS Session Manager plugin from the official deb package.
 # AWS publishes the Linux plugin only as deb and rpm packages, with no apt repository, so it cannot be
 # declared in [bootstrap.packages]. Hooks run on every bootstrap, so skip when already installed.
 command -v session-manager-plugin >/dev/null && exit 0
