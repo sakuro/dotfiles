@@ -24,10 +24,10 @@ When `bootstrap.sh` starts fetching another file through this site, add its path
 
   ```ini
   [profile terraform]
-  credential_process = aws-terraform-credential-process
+  credential_process = aws-assume-role-credential-process --role-name TerraformExecutionRole --session-name terraform
   ```
 
-  `bin/aws-terraform-credential-process` reads the IAM user credentials from 1Password through `.config/fnox/aws-terraform.toml` and assumes `TerraformExecutionRole` with MFA.
+  `bin/aws-assume-role-credential-process` reads the IAM user credentials from 1Password through `.config/fnox/aws-terraform.toml` and assumes `TerraformExecutionRole` with MFA.
 
 ## Usage
 
