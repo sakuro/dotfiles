@@ -55,3 +55,10 @@ source = "./files/sudoers.nopasswd.linux"
 owner = "root"
 group = "root"
 mode = "0444"
+
+# Stop Ubuntu's sudo from creating ~/.sudo_as_admin_successful.
+[bootstrap.files."/etc/sudoers.d/no-admin-flag"]
+source = "./files/sudoers.no-admin-flag.linux"
+owner = "root"
+group = "root"
+mode = "0444"
