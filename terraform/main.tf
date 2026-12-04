@@ -27,7 +27,9 @@ resource "aws_acm_certificate" "dot" {
   provider          = aws.us_east_1
   domain_name       = local.domain
   validation_method = "DNS"
-  key_algorithm     = "EC_prime256v1"
+  # Chrome stops trusting ECDSA P-256 CA keys on 2027-03-15, and ACM issues
+  # P-256 leaf certificates from such a chain.
+  key_algorithm = "EC_secp384r1"
 
   lifecycle {
     create_before_destroy = true
