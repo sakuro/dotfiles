@@ -1,5 +1,22 @@
 [tasks.os-specific-bootstrap]
-depends = ["configure-locales", "link-git-credential-config", "link-git-signing-config"]
+depends = ["configure-locales", "configure-vim-alternatives", "link-git-credential-config", "link-git-signing-config"]
+
+[tasks.configure-vim-alternatives]
+run = '''
+#!/usr/bin/env bash
+# Point the editor and vi family alternatives at Neovim. The vim packages register with a higher priority,
+# so automatic mode would select them.
+set -euo pipefail
+for name in editor ex rview rvim vi view vim vimdiff; do
+  case "$name" in
+  editor | vi | vim) path=/usr/bin/nvim ;;
+  *) path="/usr/libexec/neovim/$name" ;;
+  esac
+  # Skip when already set so that non-interactive runs (no sudo password prompt) succeed.
+  [[ "$(update-alternatives --query "$name" | sed -n -e 's/^Value: //p')" == "$path" ]] && continue
+  sudo update-alternatives --set "$name" "$path"
+done
+'''
 
 [tasks.configure-locales]
 run = '''
