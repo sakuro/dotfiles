@@ -1,21 +1,7 @@
-[bootstrap.hooks.pre-packages]
-run = '''
-# Refresh apt and add the git-core PPA on Ubuntu before packages install.
-# apt index may be stale or empty, so refresh before installing any package
-sudo apt-get update -q
-. /etc/os-release
-# Distro-specific package setup
-case " $ID ${ID_LIKE:-} " in
-*" ubuntu "*)
-  sudo apt-get install -y --no-install-recommends software-properties-common
-  # git-core/ppa provides a git new enough for config-based hooks
-  # (`hook.<name>.command`, git 2.54+).
-  sudo add-apt-repository -y ppa:git-core/ppa
-  # refresh again to pick up the newly added PPA's index
-  sudo apt-get update -q
-  ;;
-esac
-'''
+# git-core/ppa provides a git new enough for config-based hooks
+# (`hook.<name>.command`, git 2.54+).
+[bootstrap.apt.sources]
+git-core = { ppa = "git-core/ppa" }
 
 [bootstrap.packages]
 "apt:dnsutils" = "latest"
