@@ -23,7 +23,7 @@ gh = "2.106.1"
 "github:damienbutt/emojify-go" = "1.0.1"
 "github:sakuro/factorix" = "0.24.0"
 jq = "1.8.2"
-node = "26.14.0"
+node = "26.15.0"
 op = "2.43.0"
 ripgrep = "16.0.0"
 ruby = { version = "4.0.10", postinstall = "gem install repl_type_completor" }
