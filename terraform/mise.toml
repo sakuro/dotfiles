@@ -1,6 +1,6 @@
 [tools]
 terraform = "1.17.3"
-aws-cli = "2.43.4"
+aws-cli = "2.43.5"
 "aqua:terraform-linters/tflint" = { version = "0.66.0", postinstall = "tflint --init" }
 fnox = "1.52.0"
 
