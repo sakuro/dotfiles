@@ -34,15 +34,6 @@ hooks {
           mise prune --yes
           """#
       }
-      ["terraform-init"] {
-        depends = List("sync-dotfiles")
-        check = #"""
-          git diff --quiet ORIG_HEAD HEAD -- terraform/.terraform.lock.hcl terraform/providers.tf && exit 0
-          # -backend=false does not help here: once initialized, the cloud backend still reads the
-          # organization from HCP Terraform, which needs the token from fnox.
-          mise -C terraform run init
-          """#
-      }
     }
   }
 }
