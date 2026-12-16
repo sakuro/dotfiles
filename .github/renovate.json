@@ -8,10 +8,15 @@
   "ignorePaths": ["mise.macos.toml"],
   "automerge": true,
   "platformAutomerge": false,
+  "ignoreTests": true,
   "packageRules": [
     {
       "matchUpdateTypes": ["major"],
       "automerge": false
+    },
+    {
+      "matchFileNames": ["terraform/**"],
+      "ignoreTests": false
     },
     {
       "matchDepNames": ["1password-cli"],
