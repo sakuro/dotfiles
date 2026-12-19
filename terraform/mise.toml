@@ -2,7 +2,7 @@
 terraform = "1.17.3"
 aws-cli = "2.44.0"
 "aqua:terraform-linters/tflint" = { version = "0.66.0", postinstall = "tflint --init" }
-fnox = "1.52.0"
+fnox = "1.53.0"
 
 [env]
 AWS_PROFILE = "terraform"
