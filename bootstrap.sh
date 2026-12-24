@@ -22,10 +22,10 @@ export MISE_GLOBAL_CONFIG_FILE="${bootstrap_config_dir}/config.toml"
 curl -fsSL -o "${MISE_GLOBAL_CONFIG_FILE}" "${BOOTSTRAP_TOML_URL}"
 curl -fsSL "${BOOTSTRAP_TOML_URL/.toml/.${OS}.toml}" >> "${MISE_GLOBAL_CONFIG_FILE}"
 
-# [bootstrap.files] resolves `source` relative to this temporary config
-# file, so it can't reach the dotfiles repo yet. Only install packages
-# and clone the repo here; run the rest from inside the clone below,
-# where `source` resolves against the real repo.
+# [bootstrap.files] resolves `source` relative to the config file, which
+# is a temporary copy here, so it can't reach the dotfiles repo yet. Only
+# install packages and clone the repo here; run the rest from inside the
+# clone below, where `source` resolves against the real repo.
 mise bootstrap --only packages,repos --yes
 
 unset MISE_GLOBAL_CONFIG_FILE
